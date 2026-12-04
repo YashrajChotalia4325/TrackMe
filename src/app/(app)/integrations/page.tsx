@@ -4,7 +4,6 @@ import { PageHeader } from "@/components/common/ui";
 import { GoogleIntegration } from "@/components/integrations/google-integration";
 import { GithubIntegration } from "@/components/integrations/github-integration";
 import { AiImportIntegration } from "@/components/integrations/ai-import-integration";
-import { WhatsappIntegration } from "@/components/integrations/whatsapp-integration";
 import { Note, ProviderCard } from "@/components/integrations/provider-card";
 
 export const metadata = { title: "Integrations" };
@@ -21,7 +20,6 @@ export default async function IntegrationsPage() {
       <GoogleIntegration />
       <GithubIntegration />
       <AiImportIntegration />
-      <WhatsappIntegration />
       <ProviderCard id="social" block="bg-block-stone" icon={Share2} title="Social media" description="Why Instagram, X and LinkedIn aren't here" status="not-set-up" statusLabel="Not available">
         <Note icon={Info} className="text-sm">
           <span className="text-muted-foreground">
