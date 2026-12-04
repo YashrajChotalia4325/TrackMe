@@ -6,6 +6,7 @@ import { NewTargetForm, NotificationPrefs, ProfileForm, RecurringList, ScheduleF
 import { TargetRow, TimetableEditor, WorkEditor } from "@/components/config/editors";
 import { ExportButtons } from "@/components/analytics/export-buttons";
 import { RhythmTab } from "@/components/settings/rhythm-tab";
+import { PushToggle } from "@/components/settings/push-toggle";
 import { PersonalizeTab } from "@/components/settings/personalize-tab";
 import { formatDate, formatMinute } from "@/lib/time";
 import type { CategoryKeyT, ModeT } from "@/lib/domain/constants";
@@ -137,7 +138,10 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
         </TabsContent>
 
         <TabsContent value="notifications" className="mt-4">
-          <Panel title="In-app notifications">
+          <Panel title="Phone notifications" description="Reminders 30 minutes before a timed task, your plan each morning, and deadlines, pushed to this device.">
+            <PushToggle />
+          </Panel>
+          <Panel title="What to notify about" className="mt-4">
             <NotificationPrefs prefs={s.notificationPrefs as Record<string, boolean>} />
           </Panel>
         </TabsContent>

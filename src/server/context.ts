@@ -8,7 +8,7 @@ import { bootstrapUser } from "./bootstrap";
 
 export type UserContext = Awaited<ReturnType<typeof loadContext>>;
 
-async function loadContext(userId: string) {
+export async function loadContext(userId: string) {
   let settings = await db.userSettings.findUnique({ where: { userId } });
   if (!settings) {
     const user = await db.user.findUniqueOrThrow({ where: { id: userId } });

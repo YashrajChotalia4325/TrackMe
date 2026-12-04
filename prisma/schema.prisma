@@ -73,6 +73,7 @@ model User {
   emailInsights     EmailInsight[]
   githubActivity    GithubActivity[]
   aiChatActivity    AiChatActivity[]
+  pushSubscriptions PushSubscription[]
 
   @@map("user")
 }
@@ -1194,4 +1195,17 @@ model AiChatActivity {
   titles        String[] @default([])
 
   @@unique([userId, provider, date])
+}
+
+/// A browser/phone subscribed to Web Push (one row per installed app).
+model PushSubscription {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now())
+
+  @@index([userId])
 }

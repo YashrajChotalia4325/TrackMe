@@ -5,6 +5,7 @@ import { db } from "./db";
 import { getContext, type UserContext } from "./context";
 import { sweepMissed } from "./score";
 import { runIntegrationSyncs } from "./integrations";
+import { sendPush } from "./push";
 import { buildDayContexts } from "./schedule-context";
 import { weeklyTargetProgress } from "./targets";
 import { findSlot } from "@/lib/domain/scheduler";
@@ -80,12 +81,10 @@ export async function materializeRecurring(ctx: UserContext, horizonDays = 7) {
   return created;
 }
 
-async function notify(userId: string, dedupeKey: string, n: { type: string; title: string; body?: string; href?: string }) {
-  await db.notification.upsert({
-    where: { userId_dedupeKey: { userId, dedupeKey } },
-    update: {},
-    create: { userId, dedupeKey, ...n },
-  });
+/** Creates the notification once per dedupeKey and pushes it to the user's phone the first time only. */
+export async function notify(userId: string, dedupeKey: string, n: { type: string; title: string; body?: string; href?: string }) {
+  const { count } = await db.notification.createMany({ data: [{ userId, dedupeKey, ...n }], skipDuplicates: true });
+  if (count > 0) await sendPush(userId, { title: n.title, body: n.body, url: n.href, tag: dedupeKey }).catch(() => undefined);
 }
 
 /** Generate de-duplicated in-app notifications. At most one per item per day. */

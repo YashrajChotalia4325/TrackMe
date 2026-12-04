@@ -223,7 +223,7 @@ export function NotificationPrefs({ prefs }: { prefs: Record<string, boolean> })
           <Switch checked={prefs[k] !== false} disabled={pending} onCheckedChange={(x) => run(() => updateSettings({ notificationPrefs: { [k]: x } }), { success: false })} aria-label={l} />
         </li>
       ))}
-      <li className="pt-3 text-xs text-muted-foreground">Each reminder is sent at most once per item per day — no spam. Push notifications are planned for a later phase.</li>
+      <li className="pt-3 text-xs text-muted-foreground">Each reminder is sent at most once per item per day — no spam.</li>
     </ul>
   );
 }
